@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Administração</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .admin-panel {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .admin-panel h2 {
+            margin-bottom: 20px;
+        }
+        .admin-panel .nav-tabs .nav-link.active {
+            color: #ffffff;
+            background-color: #007bff;
+        }
+        .admin-panel .nav-tabs .nav-link {
+            border: 1px solid #dee2e6;
+            border-radius: 4px 4px 0 0;
+        }
+        .admin-panel .tab-content {
+            padding: 20px;
+            border: 1px solid #dee2e6;
+            border-top: 0;
+            border-radius: 0 0 4px 4px;
+            background-color: #ffffff;
+        }
+        .admin-panel .btn {
+            border-radius: 4px;
+        }
+        .admin-panel .table thead th {
+            background-color: #f8f9fa;
+        }
+        .admin-panel .table tbody tr {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-panel">
+        <h2>Painel de Administração</h2>
+        <ul class="nav nav-tabs" id="adminTab" role="tablist">
+            <li class="nav-item">
+                <a class="nav-link active" id="overview-tab" data-toggle="tab" href="#overview" role="tab" aria-controls="overview" aria-selected="true">Visão Geral</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="users-tab" data-toggle="tab" href="#users" role="tab" aria-controls="users" aria-selected="false">Gerenciar Usuários</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="orders-tab" data-toggle="tab" href="#orders" role="tab" aria-controls="orders" aria-selected="false">Gerenciar Pedidos</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="products-tab" data-toggle="tab" href="#products" role="tab" aria-controls="products" aria-selected="false">Gerenciar Produtos</a>
+            </li>
+        </ul>
+        <div class="tab-content" id="adminTabContent">
+            <!-- Visão Geral -->
+            <div class="tab-pane fade show active" id="overview" role="tabpanel" aria-labelledby="overview-tab">
+                <h3>Visão Geral</h3>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="card text-white bg-primary mb-3">
+                            <div class="card-body">
+                                <h5 class="card-title">Total de Usuários</h5>
+                                <p class="card-text">150</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-white bg-success mb-3">
+                            <div class="card-body">
+                                <h5 class="card-title">Pedidos Pendentes</h5>
+                                <p class="card-text">45</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-white bg-warning mb-3">
+                            <div class="card-body">
+                                <h5 class="card-title">Pedidos Concluídos</h5>
+                                <p class="card-text">320</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-white bg-danger mb-3">
+                            <div class="card-body">
+                                <h5 class="card-title">Total de Produtos</h5>
+                                <p class="card-text">80</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Gerenciar Usuários -->
+            <div class="tab-pane fade" id="users" role="tabpanel" aria-labelledby="users-tab">
+                <h3>Gerenciar Usuários</h3>
+                <a href="#" class="btn btn-primary mb-3">Adicionar Novo Usuário</a>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>E-mail</th>
+                            <th>Telefone</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>João Silva</td>
+                            <td>joao.silva@example.com</td>
+                            <td>(11) 98765-4321</td>
+                            <td>
+                                <a href="#" class="btn btn-info btn-sm">Visualizar</a>
+                                <a href="#" class="btn btn-warning btn-sm">Editar</a>
+                                <a href="#" class="btn btn-danger btn-sm">Excluir</a>
+                            </td>
+                        </tr>
+                        <!-- Adicione mais usuários aqui -->
+                    </tbody>
+                </table>
+            </div>
+            <!-- Gerenciar Pedidos -->
+            <div class="tab-pane fade" id="orders" role="tabpanel" aria-labelledby="orders-tab">
+                <h3>Gerenciar Pedidos</h3>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>ID do Pedido</th>
+                            <th>Data</th>
+                            <th>Nome do Cliente</th>
+                            <th>Status</th>
+                            <th>Total</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#12345</td>
+                            <td>01/08/2024</td>
+                            <td>João Silva</td>
+                            <td>Enviado</td>
+                            <td>R$ 299,99</td>
+                            <td>
+                                <a href="#" class="btn btn-info btn-sm">Visualizar</a>
+                                <a href="#" class="btn btn-warning btn-sm">Atualizar Status</a>
+                            </td>
+                        </tr>
+                        <!-- Adicione mais pedidos aqui -->
+                    </tbody>
+                </table>
+            </div>
+            <!-- Gerenciar Produtos -->
+            <div class="tab-pane fade" id="products" role="tabpanel" aria-labelledby="products-tab">
+                <h3>Gerenciar Produtos</h3>
+                <a href="#" class="btn btn-primary mb-3">Adicionar Novo Produto</a>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Descrição</th>
+                            <th>Preço</th>
+                            <th>Categoria</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Produto A</td>
+                            <td>Descrição do Produto A</td>
+                            <td>R$ 99,99</td>
+                            <td>Categoria 1</td>
+                            <td>
+                                <a href="#" class="btn btn-info btn-sm">Visualizar</a>
+                                <a href="#" class="btn btn-warning btn-sm">Editar</a>
+                                <a href="#" class="btn btn-danger btn-sm">Excluir</a>
+                            </td>
+                        </tr>
+                        <!-- Adicione mais produtos aqui -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

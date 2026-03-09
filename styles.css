@@ -1,0 +1,368 @@
+/* Definição de variáveis */
+:root {
+    --cor-principal: #513808;
+    --cor-secundaria: #755828;
+    --cor-terciaria: #634818;
+    --cor-fundo-claro: #f8f9fa;
+    --cor-fundo-escuro: #987847;
+    --cor-texto-claro: #ffffff;
+    --cor-texto-escuro: #666;
+    --cor-botao-sucesso: #513808;
+    --cor-botao-sucesso-hover: #866837;
+    --cor-botao-remocao: #866837;
+    --cor-botao-remocao-hover: #755828;
+}
+
+/* Estilos gerais */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: var(--cor-principal);
+    background-color: var(--cor-fundo-claro);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    padding: 0 15px;
+}
+
+/* Cabeçalho */
+.navbar {
+    background-color: var(--cor-fundo-escuro);
+}
+
+.navbar-brand {
+    padding: 0;
+}
+
+.navbar-logo {
+    height: 40px;
+    width: auto;
+    display: block;
+}
+
+.navbar-nav .nav-link {
+    color: var(--cor-texto-claro);
+}
+
+.navbar-nav .nav-link:hover {
+    color: var(--cor-terciaria);
+}
+
+/* Banner Promocional */
+.banner {
+    background-image: url('img/banner01.webp'); /* Atualize com a URL da imagem real */
+    background-size: cover;
+    background-position: center;
+    color: var(--cor-texto-claro);
+    padding: 80px 0;
+    text-align: center;
+    position: relative;
+}
+
+.banner-content {
+    position: relative;
+    z-index: 2;
+}
+
+.banner h2 {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: var(--cor-texto-claro);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.banner p {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    color: var(--cor-texto-claro);
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.banner .btn {
+    font-size: 1.5rem;
+    padding: 0.75rem 2rem;
+    border-radius: 25px;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-texto-claro);
+}
+
+.banner .btn:hover {
+    background-color: var(--cor-terciaria);
+}
+
+/* Cards de Produtos */
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.card-img-top {
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    transition: opacity 0.3s ease;
+}
+
+.card-img-top:hover {
+    opacity: 0.9;
+}
+
+.card-body {
+    text-align: center;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+}
+
+/* Botões */
+.btn-primary {
+    
+        border-radius: 25px;
+        font-size: 1.25rem;
+        padding: 0.75rem;
+        background-color: var(--cor-secundaria);
+        color: var(--cor-texto-claro);
+        border: none !important; /* Garante que a borda seja removida */
+}
+
+.btn-primary:hover {
+    background-color: var(--cor-terciaria);
+}
+
+.btn-primary:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Página do Produto */
+.product-page {
+    padding: 20px;
+}
+
+.product-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.product-header h1 {
+    font-size: 2.5rem;
+}
+
+.product-header p {
+    font-size: 1.25rem;
+    color: var(--cor-texto-escuro);
+}
+
+.product-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 15px;
+}
+
+.product-details {
+    margin-top: 20px;
+}
+
+.product-description {
+    font-size: 1.15rem;
+    margin-bottom: 20px;
+}
+
+.product-price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--cor-secundaria);
+    margin-bottom: 20px;
+}
+
+.product-button {
+    display: block;
+    width: 100%;
+    font-size: 1.25rem;
+    padding: 10px;
+    border-radius: 25px;
+    text-align: center;
+    background-color: #e7e7e7;
+    color: var(--cor-texto-claro);
+    border: none;
+    transition: background-color 0.3s ease;
+}
+
+.product-button:hover {
+    background-color: #fafafa;
+}
+
+/* Rodapé */
+footer {
+    background-color: var(--cor-fundo-escuro);
+    border-top: 1px solid #ddd;
+    padding: 20px 0;
+    text-align: center;
+    font-size: 1rem;
+    color: #000000;
+}
+
+/* Página de Checkout */
+main {
+    background-color: var(--cor-fundo-claro);
+    padding: 20px;
+    border-radius: 8px;
+}
+
+h2 {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+h4 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    font-weight: bold;
+    color: var(--cor-secundaria);
+}
+
+.form-control {
+    border-radius: 5px;
+    box-shadow: none;
+    border-color: #ced4da;
+}
+
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: none;
+}
+
+.list-group-item {
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    background-color: #fff;
+    margin-bottom: 10px;
+}
+
+.list-group-item:last-child {
+    margin-bottom: 0;
+}
+
+.btn-success {
+    border-radius: 25px;
+    font-size: 1.25rem;
+    padding: 0.75rem;
+    background-color: var(--cor-botao-sucesso);
+    color: var(--cor-texto-claro);
+}
+
+.btn-success:hover {
+    background-color: var(--cor-botao-sucesso-hover);
+}
+
+/* Página de Carrinho */
+.table {
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table img {
+    max-width: 100px;
+}
+
+.table th, .table td {
+    vertical-align: middle;
+}
+
+.table .form-control {
+    width: 80px;
+    margin: 0;
+    padding: 0.25rem;
+}
+
+.table .btn-danger {
+    border-radius: 25px;
+    background-color: var(--cor-botao-remocao);
+    color: var(--cor-texto-claro);
+}
+
+.table .btn-danger:hover {
+    background-color: var(--cor-botao-remocao-hover);
+}
+
+/* Página de Contato */
+.form-group label {
+    font-weight: bold;
+    color: var(--cor-secundaria);
+}
+
+.form-control {
+    border-radius: 5px;
+    box-shadow: none;
+    border-color: #000000;
+}
+
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: none;
+}
+
+.btn-primary {
+    border-radius: 25px;
+    font-size: 1.25rem;
+    padding: 0.75rem;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-texto-claro);
+}
+
+.btn-primary:hover {
+    background-color: var(--cor-terciaria);
+}
+
+/* Estilos para a página Sobre Nós */
+.about-us {
+    background-color: var(--cor-fundo-claro);
+    padding: 60px 0;
+}
+
+.about-us h1 {
+    font-size: 3rem;
+    color: var(--cor-secundaria);
+    margin-bottom: 20px;
+}
+
+.about-us p {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: var(--cor-principal);
+}
+
+.about-us img {
+    max-width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Carrossel */
+#produtoCarrossel {
+    width: 80%;
+    margin: 0 auto;
+    max-width: 600px;
+    height: auto;
+}

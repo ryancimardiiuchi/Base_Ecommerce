@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Produtos</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Cabeçalho -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <a class="navbar-brand" href="index.html">
+                <img src="img/logo.svg" alt="Logo Loja Online" class="navbar-logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin_dashboard.html">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin_list_products.html">Listar Produtos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin_add_product.html">Adicionar Produto</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin_logout.html">Sair</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Página de Lista de Produtos -->
+    <main class="container my-4">
+        <h2 class="text-center mb-4">Lista de Produtos</h2>
+        <div id="product-list">
+            <!-- Produtos serão listados aqui com PHP -->
+            <?php
+            // Conectar ao banco de dados
+            include 'db.php';
+
+            // Buscar produtos
+            $sql = "SELECT * FROM produtos";
+            $result = $conn->query($sql);
+
+            if ($result->num_rows > 0) {
+                // Exibir cada produto
+                while($row = $result->fetch_assoc()) {
+                    echo "<div class='product-item mb-4 p-3 border'>";
+                    echo "<h3>" . htmlspecialchars($row["nome"]) . "</h3>";
+                    echo "<p><strong>Preço:</strong> R$ " . htmlspecialchars($row["preco"]) . "</p>";
+                    echo "<a href='admin_update_product.html?id=" . htmlspecialchars($row["id"]) . "' class='btn btn-warning btn-sm'>Atualizar</a>";
+                    echo "<a href='admin_delete_product.php?id=" . htmlspecialchars($row["id"]) . "' class='btn btn-danger btn-sm'>Excluir</a>";
+                    echo "</div>";
+                }
+            } else {
+                echo "<p>Nenhum produto encontrado.</p>";
+            }
+
+            // Fechar conexão
+            $conn->close();
+            ?>
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-light py-4">
+        <div class="container text-center">
+            <p class="mb-0">© 2024 Loja Online. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
